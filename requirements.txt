@@ -1,0 +1,12 @@
+# Python 3.10+
+pyserial
+numpy
+pandas
+scipy
+matplotlib
+scikit-learn
+joblib
+openpyxl
+bleak
+python-pptx
+beautifulsoup4
