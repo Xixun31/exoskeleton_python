@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/esp32_bluetooth/，輸出在 results/esp32_bluetooth/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "esp32_bluetooth"
+RESULTS_DIR = ROOT_DIR / "results" / "esp32_bluetooth"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import serial
 import time
 import numpy as np
@@ -46,7 +55,7 @@ TARGET_INTERP_HZ = 60.0
 from datetime import datetime
 
 OUTPUT_FILE = (
-    "foot_pressure_20Hz_vs_60Hz_"
+    str(RESULTS_DIR) + "/foot_pressure_20Hz_vs_60Hz_"
     + datetime.now().strftime("%Y%m%d_%H%M%S")
     + ".xlsx"
 )

@@ -18,6 +18,15 @@
 
 注意：這是訓練程式，不是用獨立新受測者資料做驗證的 validate_new_subject.py。
 """
+# --- 路徑：資料在 data/foot_sensor/，輸出在 results/foot_sensor/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "foot_sensor"
+RESULTS_DIR = ROOT_DIR / "results" / "foot_sensor"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 from pathlib import Path
 from datetime import datetime
 import warnings
@@ -33,8 +42,8 @@ from sklearn.model_selection import LeaveOneOut, LeaveOneGroupOut, cross_val_pre
 
 import features as feat  # 共用特徵模組，跟驗證腳本要 import 同一份
 
-INPUT_FILE = "foot_data.xlsx"
-OUTPUT_BASE_DIR = "regression_output_linear_training"
+INPUT_FILE = str(DATA_DIR / "foot_data.xlsx")
+OUTPUT_BASE_DIR = str(RESULTS_DIR / "regression_output_linear_training")
 
 # 截距開關：True = 一般回歸（有偏移量 b）；False = 強制截距為 0
 # （物理意義：所有讀值都是 0 時，預測力就是 0 N）。

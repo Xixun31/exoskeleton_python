@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/encoder/，輸出在 results/encoder/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "encoder"
+RESULTS_DIR = ROOT_DIR / "results" / "encoder"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import csv
 import math
 import statistics
@@ -76,7 +85,7 @@ def main():
     }
 
     # 寫入 CSV 報告
-    csv_filename = "encoder_accuracy_report_real.csv"
+    csv_filename = str(RESULTS_DIR / "encoder_accuracy_report_real.csv")
     with open(csv_filename, 'w', newline='') as csvfile:
         writer = csv.writer(csvfile)
         writer.writerow(['Ref_Angle', 'Raw_Value_Mean', 'Measured_Angle_Raw', 'Corrected_Angle', 'Raw_Error', 'Corrected_Error'])
@@ -119,7 +128,7 @@ def main():
     plt.tight_layout()
     
     # 儲存圖檔
-    plot_filename = "encoder_accuracy_plot_real.png"
+    plot_filename = str(RESULTS_DIR / "encoder_accuracy_plot_real.png")
     plt.savefig(plot_filename, dpi=300)
     print(f"誤差分析圖表已儲存至: {os.path.abspath(plot_filename)}")
     

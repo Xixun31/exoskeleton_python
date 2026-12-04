@@ -18,6 +18,15 @@
 這支腳本只是用來「比較、做決策」，不會輸出正式要拿去部署的 .joblib，
 確定要用哪個變體之後，再回頭跟我說，我幫你把選定的版本接回正式的訓練/驗證流程。
 """
+# --- 路徑：資料在 data/foot_sensor/，輸出在 results/foot_sensor/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "foot_sensor"
+RESULTS_DIR = ROOT_DIR / "results" / "foot_sensor"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 from pathlib import Path
 from datetime import datetime
 import warnings
@@ -32,9 +41,9 @@ from sklearn.model_selection import LeaveOneOut, cross_val_predict
 
 import features as feat  # 共用特徵模組
 
-INPUT_FILE = "foot_data.xlsx"
+INPUT_FILE = str(DATA_DIR / "foot_data.xlsx")
 READ_HEADER_ROW = 1
-OUTPUT_BASE_DIR = "model_comparison_output"  # 輸出總資料夾；每次執行建立獨立子資料夾
+OUTPUT_BASE_DIR = str(RESULTS_DIR / "model_comparison_output")  # 輸出總資料夾；每次執行建立獨立子資料夾
 OUTPUT_FILE = "model_comparison_pointwise_vs_total.xlsx"
 
 CONDITIONS = {

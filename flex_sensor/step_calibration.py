@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/flex_sensor/，輸出在 results/flex_sensor/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "flex_sensor"
+RESULTS_DIR = ROOT_DIR / "results" / "flex_sensor"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import serial
 import json
 import re
@@ -17,7 +26,7 @@ else:
     SERIAL_PORT = '/dev/ttyUSB0'
 
 BAUD_RATE = 115200  
-JSON_FILE = f'calibration_table_{datetime.now().strftime("%Y%m%d_%H%M")}.json'
+JSON_FILE = str(DATA_DIR) + '/' + f'calibration_table_{datetime.now().strftime("%Y%m%d_%H%M")}.json'
 
 V_CC = 3.3         
 R_FIXED = 10000.0  

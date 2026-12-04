@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/encoder/，輸出在 results/encoder/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "encoder"
+RESULTS_DIR = ROOT_DIR / "results" / "encoder"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import serial
 import time
 import glob
@@ -164,7 +173,7 @@ def run_calibration():
     print(" Target | Motor Ref | Abs Raw | Abs Measured | Raw Error | Offset Corrected Error")
     print("-------------------------------------------------------------------------")
     
-    csv_filename = "auto_calibration_report.csv"
+    csv_filename = str(RESULTS_DIR / "auto_calibration_report.csv")
     with open(csv_filename, 'w', newline='') as f:
         writer = csv.writer(f)
         writer.writerow(['Target_Angle', 'Motor_Ref_Angle', 'Abs_Encoder_Raw', 'Abs_Encoder_Angle', 'Raw_Error', 'Corrected_Error'])
@@ -210,7 +219,7 @@ def run_calibration():
     plt.legend()
     plt.tight_layout()
     
-    chart_filename = "auto_calibration_plot.png"
+    chart_filename = str(RESULTS_DIR / "auto_calibration_plot.png")
     plt.savefig(chart_filename, dpi=300)
     print(f"Chart saved to: {os.path.abspath(chart_filename)}")
     print("Displaying chart...")

@@ -1,11 +1,20 @@
+# --- 路徑：資料在 data/foot_sensor/，輸出在 results/foot_sensor/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "foot_sensor"
+RESULTS_DIR = ROOT_DIR / "results" / "foot_sensor"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import pandas as pd
 import json
 import matplotlib.pyplot as plt
 import numpy as np  # 新增 numpy 用於訊號內插與對齊
 
 # ================= 設定區 =================
-SOFTWARE_FILE = 'software_data.csv' 
-PYTHON_FILE = 'gait_data_output.json'
+SOFTWARE_FILE = str(DATA_DIR / 'software_data.csv') 
+PYTHON_FILE = str(DATA_DIR / 'gait_data_output.json')
 TARGET_INTERVAL_SEC = 0.02  # 目標重取樣頻率：每 0.02 秒一筆 (50Hz)
 # ==========================================
 

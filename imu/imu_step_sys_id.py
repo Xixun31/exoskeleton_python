@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/imu/，輸出在 results/imu/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "imu"
+RESULTS_DIR = ROOT_DIR / "results" / "imu"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import serial
 import time
 import glob
@@ -239,7 +248,7 @@ def run_step_sys_id():
     settling_time = 4.0 / (zeta * wn)
 
     # Save to CSV
-    csv_filename = "imu_step_sys_id_report.csv"
+    csv_filename = str(RESULTS_DIR / "imu_step_sys_id_report.csv")
     with open(csv_filename, 'w') as f:
         f.write("Time_s,Motor_Ref_deg,Measured_IMU_deg,Simulated_IMU_deg\n")
         for i in range(len(t_arr)):
@@ -283,7 +292,7 @@ def run_step_sys_id():
     plt.legend()
     plt.tight_layout()
     
-    plot_filename = "imu_step_sys_id_plot.png"
+    plot_filename = str(RESULTS_DIR / "imu_step_sys_id_plot.png")
     plt.savefig(plot_filename, dpi=300)
     print(f"Bode step fitting plot saved to: {os.path.abspath(plot_filename)}")
     print("Displaying plot...")

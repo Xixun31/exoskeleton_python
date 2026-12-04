@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/flex_sensor/，輸出在 results/flex_sensor/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "flex_sensor"
+RESULTS_DIR = ROOT_DIR / "results" / "flex_sensor"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import serial
 import json
 import re
@@ -19,7 +28,7 @@ else:
 BAUD_RATE = 115200  
 
 current_time = datetime.now().strftime("%Y%m%d_%H%M%S")
-JSON_FILE = f'sensor_gait_data_{current_time}.json'
+JSON_FILE = str(DATA_DIR / f'sensor_gait_data_{current_time}.json')
 
 # ====================================================
 # 🔬 2. 硬體物理與校正參數 (🌟 三點分段校正 DNA)

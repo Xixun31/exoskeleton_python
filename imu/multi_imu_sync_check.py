@@ -21,6 +21,15 @@ IMU 以 100Hz 輸出，MCU 以 --rate 的頻率 (預設 500Hz) 輪詢 IMU 並讀
     python3 multi_imu_sync_check.py --bus-check        # 只檢查 SPI 匯流排 (接線除錯用)
     python3 multi_imu_sync_check.py --from-csv multi_imu_sync_raw.csv   # 重新分析
 """
+# --- 路徑：資料在 data/imu/，輸出在 results/imu/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "imu"
+RESULTS_DIR = ROOT_DIR / "results" / "imu"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import argparse
 import csv
 import glob
@@ -37,9 +46,9 @@ RATE_CMD = {100: b'A', 200: b'B', 400: b'C', 500: b'D', 1000: b'E'}
 SPI_CMD = {200: b'1', 500: b'2', 1000: b'3'}  # IMU SPI 時脈 (kHz)
 STF_PER_PACKET = 100  # SampleTimeFine 單位 0.1ms，IMU 100Hz 輸出 → 每封包 +100
 IMU_FIELDS = ('off', 'new', 'bad', 'pc', 'stf', 'pitch', 'gy')
-RAW_CSV = 'multi_imu_sync_raw.csv'
-CAL_CSV = 'multi_imu_sync_cal.csv'
-PLOT_PNG = 'multi_imu_sync.png'
+RAW_CSV = str(RESULTS_DIR / "multi_imu_sync_raw.csv")
+CAL_CSV = str(RESULTS_DIR / "multi_imu_sync_cal.csv")
+PLOT_PNG = str(RESULTS_DIR / "multi_imu_sync.png")
 COLORS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4']
 ENC_COLOR = '#666666'
 
@@ -434,7 +443,7 @@ def main():
         with open(args.from_csv) as fp:
             rows = list(csv.DictReader(fp))
         data = {k: np.array([float(x[k]) for x in rows]) for k in rows[0]}
-        cal_path = os.path.join(os.path.dirname(args.from_csv) or '.', CAL_CSV)
+        cal_path = os.path.join(os.path.dirname(args.from_csv) or '.', os.path.basename(CAL_CSV))
         if os.path.exists(cal_path):
             with open(cal_path) as fp:
                 cal = [[float(x) for x in r] for r in list(csv.reader(fp))[1:]]

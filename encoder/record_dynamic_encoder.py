@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/encoder/，輸出在 results/encoder/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "encoder"
+RESULTS_DIR = ROOT_DIR / "results" / "encoder"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import serial
 import re
 import csv
@@ -13,7 +22,7 @@ import matplotlib.pyplot as plt
 ports = glob.glob('/dev/ttyACM*') + glob.glob('/dev/ttyUSB*')
 PORT = ports[0] if ports else '/dev/ttyACM0'
 BAUD = 115200
-CSV_FILE = 'dynamic_encoder_data.csv'
+CSV_FILE = str(RESULTS_DIR / "dynamic_encoder_data.csv")
 # ==========================================
 
 def circular_mean(angles_deg):
@@ -292,7 +301,7 @@ def main():
     plt.tight_layout()
     
     # 儲存圖檔
-    plot_filename = 'dynamic_encoder_plot.png'
+    plot_filename = str(RESULTS_DIR / "dynamic_encoder_plot.png")
     plt.savefig(plot_filename, dpi=150)
     print(f"圖表已成功儲存至: {os.path.abspath(plot_filename)}")
 

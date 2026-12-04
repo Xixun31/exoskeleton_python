@@ -23,6 +23,15 @@
 
 需要和 single_leg_linear_calibration.py 放在同一個資料夾（共用讀檔、區段偵測、預壓函式）。
 """
+# --- 路徑：資料在 data/foot_sensor/，輸出在 results/foot_sensor/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "foot_sensor"
+RESULTS_DIR = ROOT_DIR / "results" / "foot_sensor"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 from pathlib import Path
 from datetime import datetime
 import warnings
@@ -41,10 +50,10 @@ import single_leg_linear_calibration as S
 # 設定
 # =====================================================================
 RUNS = [
-    {"name": "run021", "foot_csv": "run021_foot.csv", "main_csv": "run021.csv", "mass_kg": 72.2},
+    {"name": "run021", "foot_csv": str(DATA_DIR / "run021_foot.csv"), "main_csv": str(DATA_DIR / "run021.csv"), "mass_kg": 72.2},
 ]
 SEGMENTS_FILE = None          # 同 single_leg_linear_calibration.py 的格式（可選）
-OUTPUT_BASE_DIR = "bw_linear_18pt_output"
+OUTPUT_BASE_DIR = str(RESULTS_DIR / "bw_linear_18pt_output")
 
 POSITIVE_WEIGHTS = True
 LAMBDA_GRID = [0.0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0]

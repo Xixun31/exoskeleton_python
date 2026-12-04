@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/foot_sensor/，輸出在 results/foot_sensor/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "foot_sensor"
+RESULTS_DIR = ROOT_DIR / "results" / "foot_sensor"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 from pathlib import Path
 from datetime import datetime
 
@@ -16,8 +25,8 @@ from sklearn.metrics import (
 # 基本設定
 # ============================================================
 
-INPUT_FILE = Path("foot_data.xlsx")
-OUTPUT_ROOT = Path("weight_calibration_comparison")
+INPUT_FILE = DATA_DIR / "foot_data.xlsx"
+OUTPUT_ROOT = RESULTS_DIR / "weight_calibration_comparison"
 
 # Excel 第 2 列是欄位名稱
 # pandas 使用 0-based index，所以設定為 1

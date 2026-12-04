@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/flex_sensor/，輸出在 results/flex_sensor/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "flex_sensor"
+RESULTS_DIR = ROOT_DIR / "results" / "flex_sensor"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import json
 import glob
 import os
@@ -28,9 +37,9 @@ CONTINUOUS_FILE = None  # 例如 'standup.json' 或 None
 # ====================================================
 # 🚀 3. 讀取與處理【連續動態數據】
 # ====================================================
-target_file = CONTINUOUS_FILE
+target_file = str(DATA_DIR / CONTINUOUS_FILE) if CONTINUOUS_FILE else None
 if target_file is None:
-    json_files = glob.glob('sensor_log_*.json') + glob.glob('sensor_gait_data_*.json') + glob.glob('standup.json')
+    json_files = glob.glob(str(DATA_DIR / 'sensor_log_*.json')) + glob.glob(str(DATA_DIR / 'sensor_gait_data_*.json')) + glob.glob(str(DATA_DIR / 'standup.json'))
     if json_files:
         target_file = max(json_files, key=os.path.getmtime)
 

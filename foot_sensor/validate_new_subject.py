@@ -19,6 +19,15 @@
 不需要另外改程式邏輯去配合變體。
 """
 
+# --- 路徑：資料在 data/foot_sensor/，輸出在 results/foot_sensor/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "foot_sensor"
+RESULTS_DIR = ROOT_DIR / "results" / "foot_sensor"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+MODEL_DIR = RESULTS_DIR / "regression_output_linear_training" / "三種校正方式1030_142455"  # 目前使用中的模型
+
 from pathlib import Path
 from datetime import datetime
 import warnings
@@ -32,14 +41,14 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 import features as feat  # 共用特徵模組，必須跟訓練腳本用同一份
 
-DATA_FILE = "new_data.xlsx"
+DATA_FILE = str(DATA_DIR / "new_data.xlsx")
 # 挑選每隻腳要用哪個變體的模型檔——左右腳可以不一樣（例如下面這組是
 # 左腳用18點獨立權重版、右腳用加總+工程特徵版，依訓練腳本輸出的比較結果調整）。
 # 檔名要跟 regression_condition_linear.py 實際輸出的檔名完全一致。
-LEFT_MODEL_FILE = "left_C_total_engineered_linear_model.joblib"
-RIGHT_MODEL_FILE = "right_C_total_engineered_linear_model.joblib"
+LEFT_MODEL_FILE = str(MODEL_DIR / "left_C_total_engineered_linear_model.joblib")
+RIGHT_MODEL_FILE = str(MODEL_DIR / "right_C_total_engineered_linear_model.joblib")
 OUTPUT_FILE = "new_subject_validation_results.xlsx"
-OUTPUT_ROOT = "validation_output"  # 驗證結果總資料夾；每次執行會建立獨立子資料夾
+OUTPUT_ROOT = str(RESULTS_DIR / "validation_output")  # 驗證結果總資料夾；每次執行會建立獨立子資料夾
 
 MODEL_FILES = {
     "left": LEFT_MODEL_FILE,

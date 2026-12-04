@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/imu/，輸出在 results/imu/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "imu"
+RESULTS_DIR = ROOT_DIR / "results" / "imu"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import serial
 import time
 import glob
@@ -155,7 +164,7 @@ def run_static_test(ser):
         })
 
     # Save to CSV
-    csv_filename = "motor_imu_static_report.csv"
+    csv_filename = str(RESULTS_DIR / "motor_imu_static_report.csv")
     with open(csv_filename, 'w') as f:
         f.write("Target_deg,Motor_Ref_deg,Abs_Encoder_deg,IMU_Pitch_deg,Error_vs_Ref,Error_vs_Abs\n")
         for r in results:
@@ -176,7 +185,7 @@ def run_static_test(ser):
     plt.legend()
     plt.tight_layout()
     
-    plot_filename = "motor_imu_static_plot.png"
+    plot_filename = str(RESULTS_DIR / "motor_imu_static_plot.png")
     plt.savefig(plot_filename, dpi=300)
     print(f"Plot saved to: {os.path.abspath(plot_filename)}")
     plt.show()
@@ -296,8 +305,8 @@ def run_dynamic_test(ser):
         ax2.grid(True)
         
         plt.tight_layout()
-        plt.savefig("motor_imu_dynamic_plot.png", dpi=300)
-        print("Dynamic tracking plot saved as motor_imu_dynamic_plot.png")
+        plt.savefig(str(RESULTS_DIR / "motor_imu_dynamic_plot.png"), dpi=300)
+        print("Dynamic tracking plot saved as", RESULTS_DIR / "motor_imu_dynamic_plot.png")
         plt.show()
 
     else:
@@ -369,7 +378,7 @@ def run_dynamic_test(ser):
         imu_plotted = mot_offset + imu_aligned
         
         # Save CSV Log
-        csv_filename = "motor_imu_dynamic_report.csv"
+        csv_filename = str(RESULTS_DIR / "motor_imu_dynamic_report.csv")
         with open(csv_filename, 'w') as f:
             f.write("Time_s,Target_deg,Motor_Ref_deg,Abs_Encoder_deg,IMU_Pitch_deg_Raw,IMU_Pitch_deg_Aligned\n")
             for i in range(len(t_arr)):
@@ -388,8 +397,8 @@ def run_dynamic_test(ser):
         plt.legend()
         plt.tight_layout()
         
-        plt.savefig("motor_imu_dynamic_plot.png", dpi=300)
-        print("Dynamic step plot saved as motor_imu_dynamic_plot.png")
+        plt.savefig(str(RESULTS_DIR / "motor_imu_dynamic_plot.png"), dpi=300)
+        print("Dynamic step plot saved as", RESULTS_DIR / "motor_imu_dynamic_plot.png")
         plt.show()
 
 def main():

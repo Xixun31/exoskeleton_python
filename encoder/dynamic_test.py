@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/encoder/，輸出在 results/encoder/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "encoder"
+RESULTS_DIR = ROOT_DIR / "results" / "encoder"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import serial
 import time
 import glob
@@ -115,7 +124,7 @@ def run_dynamic_test():
     corrected_abs = np.array(corrected_abs)
     
     # Save CSV Log
-    log_filename = "dynamic_response_data.csv"
+    log_filename = str(RESULTS_DIR / "dynamic_response_data.csv")
     with open(log_filename, "w") as f:
         f.write("Time_s,Target_deg,Motor_Ref_deg,Abs_Encoder_deg_Raw,Abs_Encoder_deg_Corrected\n")
         for i in range(len(timestamps)):
@@ -148,7 +157,7 @@ def run_dynamic_test():
     ax2.legend()
     
     plt.tight_layout()
-    plot_filename = "dynamic_response_plot.png"
+    plot_filename = str(RESULTS_DIR / "dynamic_response_plot.png")
     plt.savefig(plot_filename, dpi=300)
     print(f"Plot saved to: {os.path.abspath(plot_filename)}")
     print("Displaying plot...")

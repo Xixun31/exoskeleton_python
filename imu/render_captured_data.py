@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/imu/，輸出在 results/imu/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "imu"
+RESULTS_DIR = ROOT_DIR / "results" / "imu"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import csv
 import os
 import matplotlib.pyplot as plt
@@ -38,7 +47,7 @@ plot_data = {
     'imu2_err_corr': []
 }
 
-csv_filename = "pitch_accuracy_report.csv"
+csv_filename = str(RESULTS_DIR / "pitch_accuracy_report.csv")
 with open(csv_filename, 'w', newline='') as csvfile:
     writer = csv.writer(csvfile)
     writer.writerow(['Ref_Angle', 'IMU1_Raw', 'IMU1_Corrected', 'IMU1_Error', 'IMU2_Raw', 'IMU2_Corrected', 'IMU2_Error'])

@@ -1,10 +1,19 @@
+# --- 路徑：資料在 data/imu/，輸出在 results/imu/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "imu"
+RESULTS_DIR = ROOT_DIR / "results" / "imu"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import csv
 import math
 import statistics
 import os
 import sys
 
-CSV_FILE = 'imu_data.csv'
+CSV_FILE = str(RESULTS_DIR / "imu_data.csv")
 
 def analyze_data(file_path):
     if not os.path.exists(file_path):

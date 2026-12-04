@@ -4,6 +4,19 @@
 
 ## 專案結構
 
+```
+exoskeleton_python/
+├── encoder/ imu/ foot_sensor/ flex_sensor/ bluetooth/ esp32_bluetooth/ ...   # 程式（依感測器分類）
+├── data/<感測器>/      # 原始量測與訓練資料（foot_data.xlsx、new_data.xlsx、run021*.csv、flex 紀錄…）
+├── results/<感測器>/   # 程式產生的報告、圖、模型（imu/run1~19、regression_output_*、validation_output…）
+├── docs/               # 工作紀錄
+└── requirements.txt
+```
+
+- 腳本用 `__file__` 找路徑：讀 `data/<感測器>/`、寫到 `results/<感測器>/`，**在哪個資料夾執行都可以**。
+- 足底驗證 / 殘差分析使用的模型：`results/foot_sensor/regression_output_linear_training/三種校正方式1030_142455/`（`MODEL_DIR`）。
+- IMU 頻率響應：`imu_encoder_freq_response.py` 輸出到 `results/imu/`，整理成 `results/imu/runN/` 後用 `compare_runs.py runN runM` 比較。
+
 ### 📂 [encoder/](encoder/) - 編碼器測試與分析工具
 - [encoder.py](encoder/encoder.py)：即時編碼器角度讀取與 Matplotlib 動態波形繪圖程式。
 - [encoder_calibration_helper.py](encoder/encoder_calibration_helper.py)：互動式編碼器靜態角度多點校正與分析工具，支援**自動方向反轉判定**與**自訂零點校正基準**，可輸出報告與誤差分布圖。

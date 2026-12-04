@@ -1,9 +1,18 @@
+# --- 路徑：資料在 data/foot_sensor/，輸出在 results/foot_sensor/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "foot_sensor"
+RESULTS_DIR = ROOT_DIR / "results" / "foot_sensor"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import json
 import os
 import matplotlib.pyplot as plt
 
 # Set the JSON filename
-GAIT_FILE = "gait_data_output.json"
+GAIT_FILE = str(DATA_DIR / "gait_data_output.json")
 
 if not os.path.exists(GAIT_FILE):
     print(f"❌ Cannot find '{GAIT_FILE}'. Please ensure it is in the same directory.")

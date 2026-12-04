@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/foot_sensor/，輸出在 results/foot_sensor/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "foot_sensor"
+RESULTS_DIR = ROOT_DIR / "results" / "foot_sensor"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import serial
 import time
 import json  # 1. 引入 json 模組
@@ -92,7 +101,7 @@ def main():
             
         # 3. 核心存檔邏輯：將清單轉換成 JSON 檔案
         if len(all_gait_data) > 0:
-            filename = "gait_data_output.json" # 你可以隨時修改這個檔名
+            filename = str(DATA_DIR / "gait_data_output.json") # 你可以隨時修改這個檔名
             
             # 使用 utf-8 編碼開啟檔案，準備寫入
             with open(filename, "w", encoding="utf-8") as f:

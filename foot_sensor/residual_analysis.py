@@ -14,6 +14,15 @@
 
 請把本程式、features.py、foot_data.xlsx 放同一資料夾。
 """
+# --- 路徑：資料在 data/foot_sensor/，輸出在 results/foot_sensor/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "foot_sensor"
+RESULTS_DIR = ROOT_DIR / "results" / "foot_sensor"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+MODEL_DIR = RESULTS_DIR / "regression_output_linear_training" / "三種校正方式1030_142455"  # 目前使用中的模型
+
 from pathlib import Path
 from datetime import datetime
 import warnings
@@ -29,21 +38,21 @@ from sklearn.model_selection import LeaveOneOut, cross_val_predict
 import features as feat
 
 # ---------- 設定 ----------
-TRAIN_FILE = "foot_data.xlsx"
+TRAIN_FILE = str(DATA_DIR / "foot_data.xlsx")
 TRAIN_HEADER_ROW = 1          # foot_data.xlsx：第2列才是欄位名稱
 # 如果要分析砝碼校正後的檔案（例如 row_predictions 那種欄位名稱在第1列的檔案），
 # 改成 TRAIN_FILE = "你的檔名.xlsx"、TRAIN_HEADER_ROW = 0，
 # 並且一次只分析一份，輸出資料夾是依時間戳分開的，不會互相覆蓋。
 
-VALID_FILE = "new_data.xlsx"  # 沒有這個檔就自動略過驗證資料分析
+VALID_FILE = str(DATA_DIR / "new_data.xlsx")  # 沒有這個檔就自動略過驗證資料分析
 VALID_HEADER_ROW = 0
 # 驗證資料要用哪個模型檔（要跟 validate_new_subject.py 設定一致）
 VALID_MODEL_FILES = {
-    "left": "left_C_total_engineered_linear_model.joblib",
-    "right": "right_C_total_engineered_linear_model.joblib",
+    "left": str(MODEL_DIR / "left_C_total_engineered_linear_model.joblib"),
+    "right": str(MODEL_DIR / "right_C_total_engineered_linear_model.joblib"),
 }
 
-OUTPUT_BASE_DIR = "residual_analysis_output"
+OUTPUT_BASE_DIR = str(RESULTS_DIR / "residual_analysis_output")
 FIT_INTERCEPT = True          # 訓練資料分析用的模型設定
 TOP_N_WORST = 10              # 每個 condition 列出殘差最大的幾筆
 

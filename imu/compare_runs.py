@@ -13,6 +13,15 @@
     compare_report.csv    每個頻率的平均值 / 標準差
     compare_model.txt     各次與合併資料的模型參數
 """
+# --- 路徑：資料在 data/imu/，輸出在 results/imu/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "imu"
+RESULTS_DIR = ROOT_DIR / "results" / "imu"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import argparse
 import csv
 import glob
@@ -23,7 +32,7 @@ import numpy as np
 
 import imu_encoder_freq_response as fr
 
-OUT_DIR = 'compare'
+OUT_DIR = str(RESULTS_DIR / 'compare')
 # 類別色 (固定順序)，搭配不同標記形狀，不靠顏色單獨辨識
 RUN_STYLES = [('#2a78d6', 'o'), ('#eb6834', 's'), ('#1baf7a', '^'), ('#eda100', 'D'),
               ('#e87ba4', 'v'), ('#008300', 'P')]
@@ -58,7 +67,8 @@ def main():
     fit = fr.fit_gyro_model if gyro else fr.fit_model
     response = fr.gyro_model_response if gyro else fr.model_response
 
-    folders = args.folders or sorted(glob.glob('run*'), key=lambda p: (len(p), p))
+    folders = [f if os.path.isdir(f) else str(RESULTS_DIR / f) for f in args.folders] if args.folders \
+        else sorted(glob.glob(str(RESULTS_DIR / 'run*')), key=lambda p: (len(p), p))
     folders = [f for f in folders if os.path.isfile(os.path.join(f, 'freq_response_raw.csv'))]
     if len(folders) < 2:
         print('❌ 至少需要 2 個含 freq_response_raw.csv 的資料夾')

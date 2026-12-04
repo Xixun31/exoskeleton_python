@@ -31,6 +31,15 @@
 FSR 讀值與力不成正比（冪次曲線向下彎），所以線性模型在中間負載可能偏低，
 請一定要看輸出的「雙腳站立」與「走路週期平均」驗證結果。
 """
+# --- 路徑：資料在 data/foot_sensor/，輸出在 results/foot_sensor/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "foot_sensor"
+RESULTS_DIR = ROOT_DIR / "results" / "foot_sensor"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 from pathlib import Path
 from datetime import datetime
 import json
@@ -51,7 +60,7 @@ G = 9.81
 
 # 每筆錄製：鞋墊原始檔、主檔（可留 None，沒有 IMU 時改用讀值穩定度判斷靜止）、受試者、總質量
 RUNS = [
-    {"name": "run022", "foot_csv": "run022_foot.csv", "main_csv": "run022.csv",
+    {"name": "run022", "foot_csv": str(DATA_DIR / "run022_foot.csv"), "main_csv": str(DATA_DIR / "run022.csv"),
      "subject_id": "p1", "mass_kg": 72.2},
 ]
 
@@ -59,7 +68,7 @@ RUNS = [
 # 有這個檔就不用自動偵測。
 SEGMENTS_FILE = None
 
-OUTPUT_BASE_DIR = "single_leg_linear_output"
+OUTPUT_BASE_DIR = str(RESULTS_DIR / "single_leg_linear_output")
 
 GRID_HZ = 20.0            # 左右腳對齊用的時間網格
 MAX_GAP_S = 0.15          # 封包間隔超過這個就不內插

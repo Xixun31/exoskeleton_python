@@ -14,6 +14,15 @@ IMU vs 外接絕對 Encoder 頻率響應量測
     python3 imu_encoder_freq_response.py --from-csv FILE --ref inc
                                          # 改用馬達增量 encoder 當參考 (輸出檔名加 _inc)
 """
+# --- 路徑：資料在 data/imu/，輸出在 results/imu/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "imu"
+RESULTS_DIR = ROOT_DIR / "results" / "imu"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import argparse
 import csv
 import glob
@@ -45,15 +54,15 @@ STALL_RATIO = 0.3    # 某一段擺幅 < 正常擺幅的 30% 視為停住
 # IMU 用哪個軸量測馬達轉動：'auto' 自動選振幅最大的軸，或指定 'roll' / 'pitch' / 'yaw'
 IMU_AXIS = 'auto'
 
-RAW_CSV = 'freq_response_raw.csv'
-REPORT_CSV = 'freq_response_report.csv'
-FR_PNG = 'freq_response.png'
-BODE_PNG = 'freq_response_bode.png'
-TIME_PNG = 'freq_response_timeseries.png'
-MODEL_TXT = 'freq_response_model.txt'
-GYRO_FR_PNG = 'freq_response_gyro.png'
-GYRO_BODE_PNG = 'freq_response_gyro_bode.png'
-GYRO_MODEL_TXT = 'freq_response_gyro_model.txt'
+RAW_CSV = str(RESULTS_DIR / "freq_response_raw.csv")
+REPORT_CSV = str(RESULTS_DIR / "freq_response_report.csv")
+FR_PNG = str(RESULTS_DIR / "freq_response.png")
+BODE_PNG = str(RESULTS_DIR / "freq_response_bode.png")
+TIME_PNG = str(RESULTS_DIR / "freq_response_timeseries.png")
+MODEL_TXT = str(RESULTS_DIR / "freq_response_model.txt")
+GYRO_FR_PNG = str(RESULTS_DIR / "freq_response_gyro.png")
+GYRO_BODE_PNG = str(RESULTS_DIR / "freq_response_gyro_bode.png")
+GYRO_MODEL_TXT = str(RESULTS_DIR / "freq_response_gyro_model.txt")
 # ==========================================
 
 AXES = {'roll': 0, 'pitch': 1, 'yaw': 2}

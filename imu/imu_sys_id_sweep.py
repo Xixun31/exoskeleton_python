@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/imu/，輸出在 results/imu/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "imu"
+RESULTS_DIR = ROOT_DIR / "results" / "imu"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import serial
 import time
 import glob
@@ -228,7 +237,7 @@ def run_imu_sweep():
     fn = wn / (2.0 * np.pi)
     
     # Save sweep results to CSV
-    csv_filename = "imu_sys_id_sweep_report.csv"
+    csv_filename = str(RESULTS_DIR / "imu_sys_id_sweep_report.csv")
     with open(csv_filename, "w") as f:
         f.write("Frequency_Hz,Gain_linear,Gain_dB,Phase_deg\n")
         for i in range(len(sweep_freqs)):
@@ -302,7 +311,7 @@ def run_imu_sweep():
     ax2.grid(True, which="both", linestyle='--', alpha=0.6)
     
     plt.tight_layout()
-    plot_filename = "imu_sys_id_analysis.png"
+    plot_filename = str(RESULTS_DIR / "imu_sys_id_analysis.png")
     plt.savefig(plot_filename, dpi=300)
     print(f"Bode plot saved to: {os.path.abspath(plot_filename)}")
     
@@ -329,7 +338,7 @@ def run_imu_sweep():
     plt.legend()
     plt.tight_layout()
     
-    step_filename = "imu_sys_id_step_response.png"
+    step_filename = str(RESULTS_DIR / "imu_sys_id_step_response.png")
     plt.savefig(step_filename, dpi=300)
     print(f"Step response plot saved to: {os.path.abspath(step_filename)}")
     print("Displaying plots...")

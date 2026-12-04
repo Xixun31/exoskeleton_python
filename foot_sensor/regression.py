@@ -1,11 +1,20 @@
 
+# --- 路徑：資料在 data/foot_sensor/，輸出在 results/foot_sensor/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "foot_sensor"
+RESULTS_DIR = ROOT_DIR / "results" / "foot_sensor"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import pandas as pd
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 import numpy as np
 
 # 1. 讀取資料
-df = pd.read_excel("foot_data.xlsx")
+df = pd.read_excel(DATA_DIR / "foot_data.xlsx")
 
 # 2. 設定 36 個感測點
 sensor_cols = (
@@ -59,7 +68,7 @@ print("\n=== 每筆資料的預測結果 ===")
 print(result.to_string(index=False))
 
 # 9. 輸出結果檔案
-weights.to_excel("regression_weights.xlsx", index=False)
-result.to_excel("regression_results.xlsx", index=False)
+weights.to_excel(RESULTS_DIR / "regression_weights.xlsx", index=False)
+result.to_excel(RESULTS_DIR / "regression_results.xlsx", index=False)
 
 print("\n已輸出 regression_weights.xlsx 和 regression_results.xlsx")

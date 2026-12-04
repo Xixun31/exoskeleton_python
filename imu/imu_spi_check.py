@@ -10,6 +10,15 @@
 
 換 IMU 時建議先拔掉 USB (板子與 IMU 一起斷電) 再換，接回後程式會自動重新連線。
 """
+# --- 路徑：資料在 data/imu/，輸出在 results/imu/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "imu"
+RESULTS_DIR = ROOT_DIR / "results" / "imu"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import argparse
 import csv
 import glob
@@ -20,7 +29,7 @@ from datetime import datetime
 import serial
 
 BAUD = 115200
-RESULT_CSV = 'imu_spi_check_results.csv'
+RESULT_CSV = str(RESULTS_DIR / "imu_spi_check_results.csv")
 TEST_TIMEOUT = 20.0  # 秒
 
 

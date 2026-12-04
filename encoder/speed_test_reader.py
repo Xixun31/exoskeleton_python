@@ -7,6 +7,15 @@
 
 測試時請保持編碼器靜止不動。
 """
+# --- 路徑：資料在 data/encoder/，輸出在 results/encoder/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "encoder"
+RESULTS_DIR = ROOT_DIR / "results" / "encoder"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import argparse
 import csv
 import glob
@@ -23,8 +32,8 @@ COM_PORT = ports[0] if ports else '/dev/ttyACM0'
 BAUD_RATE = 115200
 TIMEOUT_S = 60  # 等待測試完成的最長時間
 
-CSV_FILE = 'speed_test_result.csv'
-PNG_FILE = 'speed_test_result.png'
+CSV_FILE = str(RESULTS_DIR / "speed_test_result.csv")
+PNG_FILE = str(RESULTS_DIR / "speed_test_result.png")
 
 # CS 等待時間是有順序的數值，用同一色系由淺到深表示 (淺 = 等待久)
 CS_COLORS = {10: '#86b6ef', 5: '#5598e7', 2: '#2a78d6', 1: '#1c5cab', 0: '#0d366b'}

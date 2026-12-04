@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/encoder/，輸出在 results/encoder/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "encoder"
+RESULTS_DIR = ROOT_DIR / "results" / "encoder"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import serial
 import time
 import glob
@@ -152,7 +161,7 @@ def run_multi_turn_test():
     abs_unwrapped = [x * invert_factor for x in raw_abs_unwrapped]
 
     # Save to CSV log
-    csv_filename = "multi_turn_test_data.csv"
+    csv_filename = str(RESULTS_DIR / "multi_turn_test_data.csv")
     with open(csv_filename, "w") as f:
         f.write("Time_s,Target_deg,Motor_Ref_deg,Abs_Encoder_deg_Raw,Abs_Encoder_deg_Unwrapped\n")
         for i in range(len(t_arr)):
@@ -197,7 +206,7 @@ def run_multi_turn_test():
     ax2.legend()
     
     plt.tight_layout()
-    plot_filename = "multi_turn_tracking_plot.png"
+    plot_filename = str(RESULTS_DIR / "multi_turn_tracking_plot.png")
     plt.savefig(plot_filename, dpi=300)
     print(f"Plot saved to: {os.path.abspath(plot_filename)}")
     print("Displaying plot...")

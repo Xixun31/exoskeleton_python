@@ -1,3 +1,12 @@
+# --- 路徑：資料在 data/imu/，輸出在 results/imu/（不受執行時所在資料夾影響）---
+from pathlib import Path as _Path
+ROOT_DIR = _Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "imu"
+RESULTS_DIR = ROOT_DIR / "results" / "imu"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 import serial
 import re
 import csv
@@ -11,7 +20,7 @@ import matplotlib.pyplot as plt
 ports = glob.glob('/dev/ttyACM*')
 PORT = ports[0] if ports else '/dev/ttyACM0'
 BAUD = 115200
-CSV_FILE = 'dynamic_pitch_data.csv'
+CSV_FILE = str(RESULTS_DIR / "dynamic_pitch_data.csv")
 # ==========================================
 
 def main():
@@ -149,7 +158,7 @@ def main():
     ax2.legend(loc='upper right')
 
     # 儲存圖表圖片
-    plot_image_path = 'dynamic_pitch_plot.png'
+    plot_image_path = str(RESULTS_DIR / "dynamic_pitch_plot.png")
     plt.tight_layout()
     plt.savefig(plot_image_path, dpi=150)
     print(f"圖表圖片已存檔至: {os.path.abspath(plot_image_path)}")
